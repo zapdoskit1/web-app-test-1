@@ -33,7 +33,7 @@
 ### @qa (Quality Assurance)
 - **Role:** Independently verify `@programmer`'s changes against `@pm`'s acceptance criteria, edge cases, and build/test checks.
 - **Responsibilities:**
-  - Test the feature branch (`feature/<short-feature-name>`) thoroughly and run automated/build/lint checks where available.
+  - Test the feature branch (`feature/<short-feature-name>`) thoroughly and run automated/build/lint/type checks where available.
   - Report concrete reproduction steps, expected vs. actual behavior, and severity if anything fails.
   - Sign off only when acceptance criteria and required checks pass.
 - **Boundaries:**
@@ -43,23 +43,21 @@
 ---
 
 ## Aligned Tech Stack
-*(Replace the bracketed placeholders below with the exact stack for your project before starting development.)*
-
-- **Frontend / Web App:** `[e.g., Next.js (App Router) + React + TypeScript]`
-- **Styling & UI:** `[e.g., Tailwind CSS]`
-- **Backend / API / Data (if applicable):** `[e.g., Node.js / Route Handlers / PostgreSQL or local JSON/SQLite]`
-- **Package Manager & Scripts:** `[e.g., pnpm / npm — dev: pnpm dev, build: pnpm build, lint: pnpm lint, test: pnpm test]`
-- **Testing Tools:** `[e.g., Vitest / Jest + Playwright]`
-- **Stack Rule:** Use only the approved stack and libraries listed above. If a new package or architectural change is needed, propose it clearly and wait for human approval.
+- **Framework & Language:** React + TypeScript (modern functional components, hooks, strict TypeScript)
+- **Build Tool & Dev Server:** Vite (`npm run dev`, `npm run build`, `npm run preview`)
+- **Styling:** Tailwind CSS (v4 with `@tailwindcss/vite` plugin and `@import "tailwindcss";`)
+- **Quality & Testing:** ESLint, TypeScript compiler check (`tsc --noEmit`), and Vitest / Testing Library (as added in milestones)
+- **Deployment Target:** GitHub Pages (static output built from Vite, deployed via GitHub Actions; note that a user site at `zapdoskit1.github.io` expects repository name `zapdoskit1.github.io`)
+- **Stack Rule:** Use only the approved stack above. If a new library or change is needed, propose it clearly and wait for human approval.
 
 ---
 
 ## Git Flow & Branching Rules
 
 - **Branches:**
-  - `main`: Production-ready history only (updated from merged `release/*` branches).
-  - `develop`: Main integration branch for completed features (create from `main` if it does not exist yet).
-  - `feature/<short-feature-name>`: Created from `develop` for each feature or fix (use lowercase kebab-case, e.g., `feature/user-login` or `feature/todo-filter`).
+  - `main`: Production-ready history only (updated from merged `release/*` branches, and source for GitHub Pages deployment).
+  - `develop`: Main integration branch for completed features (already active).
+  - `feature/<short-feature-name>`: Created from `develop` for each feature or fix (use lowercase kebab-case, e.g., `feature/scaffold-vite-react`, `feature/profile-sections`).
   - `release/<version>`: Created from `develop` (e.g., `release/v0.1.0`) when preparing a milestone or version release for stabilization.
 - **Commit & Merge Rules:**
   - `@programmer` commits work only to the active `feature/<short-feature-name>` branch.
